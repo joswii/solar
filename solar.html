@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SolarVolt — Power Your Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFB800;
+    --amber: #FF6B00;
+    --sky: #0A1628;
+    --deep: #050D1A;
+    --teal: #00D4AA;
+    --light: #F0F4FF;
+    --glass: rgba(255,255,255,0.06);
+    --border: rgba(255,184,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--deep);
+    color: var(--light);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANIMATED BG ─── */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 120% 60% at 50% -10%, #1a3a6e 0%, transparent 70%),
+                radial-gradient(ellipse 80% 40% at 80% 100%, #0f2a1a 0%, transparent 60%),
+                var(--deep);
+  }
+
+  .bg-canvas::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,184,0,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,212,170,0.04) 0%, transparent 40%);
+    animation: pulse-bg 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-bg {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+  }
+
+  /* ─── GRID OVERLAY ─── */
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,184,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,184,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 20px;
+    background: rgba(5, 13, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo span { color: var(--teal); -webkit-text-fill-color: var(--teal); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    color: var(--deep);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 100px 24px 50px;
+    position: relative; overflow: hidden;
+  }
+
+  .sun-orb {
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFE566 0%, #FFB800 35%, #FF6B00 60%, transparent 75%);
+    filter: blur(1px);
+    animation: sun-rise 2s ease-out forwards, sun-pulse 4s 2s ease-in-out infinite;
+    opacity: 0;
+    box-shadow: 0 0 80px 20px rgba(255,184,0,0.3), 0 0 160px 60px rgba(255,107,0,0.15);
+  }
+
+  @keyframes sun-rise {
+    0% { opacity: 0; top: -150px; }
+    100% { opacity: 1; top: -60px; }
+  }
+
+  @keyframes sun-pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 80px 20px rgba(255,184,0,0.3); }
+    50% { transform: translateX(-50%) scale(1.05); box-shadow: 0 0 120px 40px rgba(255,184,0,0.4); }
+  }
+
+  .rays {
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255,184,0,0.06) 2deg, transparent 4deg,
+      transparent 20deg, rgba(255,184,0,0.06) 22deg, transparent 24deg,
+      transparent 40deg, rgba(255,184,0,0.06) 42deg, transparent 44deg,
+      transparent 60deg, rgba(255,184,0,0.06) 62deg, transparent 64deg,
+      transparent 80deg, rgba(255,184,0,0.06) 82deg, transparent 84deg,
+      transparent 100deg, rgba(255,184,0,0.06) 102deg, transparent 104deg,
+      transparent 120deg, rgba(255,184,0,0.06) 122deg, transparent 124deg,
+      transparent 140deg, rgba(255,184,0,0.06) 142deg, transparent 144deg,
+      transparent 160deg, rgba(255,184,0,0.06) 162deg, transparent 164deg,
+      transparent 180deg, rgba(255,184,0,0.06) 182deg, transparent 184deg,
+      transparent 200deg, rgba(255,184,0,0.06) 202deg, transparent 204deg,
+      transparent 220deg, rgba(255,184,0,0.06) 222deg, transparent 224deg,
+      transparent 240deg, rgba(255,184,0,0.06) 242deg, transparent 244deg,
+      transparent 260deg, rgba(255,184,0,0.06) 262deg, transparent 264deg,
+      transparent 280deg, rgba(255,184,0,0.06) 282deg, transparent 284deg,
+      transparent 300deg, rgba(255,184,0,0.06) 302deg, transparent 304deg,
+      transparent 320deg, rgba(255,184,0,0.06) 322deg, transparent 324deg,
+      transparent 340deg, rgba(255,184,0,0.06) 342deg, transparent 344deg
+    );
+    animation: spin-rays 30s linear infinite;
+  }
+
+  @keyframes spin-rays { to { transform: translateX(-50%) rotate(360deg); } }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 20px;
+    width: fit-content;
+    animation: fade-up 0.8s 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 14vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    animation: fade-up 0.8s 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--sun) 0%, var(--amber) 50%, #FF3D00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(240,244,255,0.65);
+    line-height: 1.7;
+    margin: 16px 0 32px;
+    animation: fade-up 0.8s 0.9s ease forwards;
+    opacity: 0;
+    max-width: 340px;
+  }
+
+  .hero-btns {
+    display: flex; gap: 12px;
+    animation: fade-up 0.8s 1.1s ease forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    color: var(--deep);
+    border: none;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:active::after { opacity: 1; }
+
+  .btn-secondary {
+    padding: 16px 20px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--light);
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+
+  .scroll-hint {
+    margin-top: 48px;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(240,244,255,0.35);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: fade-up 0.8s 1.3s ease forwards;
+    opacity: 0;
+  }
+
+  .scroll-line {
+    width: 30px; height: 1px;
+    background: rgba(255,184,0,0.4);
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    padding: 0 24px 50px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fade-up 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .stat-card:nth-child(1) { animation-delay: 1.4s; }
+  .stat-card:nth-child(2) { animation-delay: 1.5s; }
+  .stat-card:nth-child(3) { animation-delay: 1.6s; }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sun), transparent);
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: rgba(240,244,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 60px 24px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,184,0,0.02) 50%, transparent 100%);
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .section-label::before {
+    content: '●';
+    font-size: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .section-title span {
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-desc {
+    color: rgba(240,244,255,0.5);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .service-card {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .service-card:active { transform: scale(0.98); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sun), transparent);
+    opacity: 0.4;
+  }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .icon-solar { background: linear-gradient(135deg, rgba(255,184,0,0.2), rgba(255,107,0,0.2)); }
+  .icon-battery { background: linear-gradient(135deg, rgba(0,212,170,0.2), rgba(0,150,200,0.2)); }
+  .icon-monitor { background: linear-gradient(135deg, rgba(150,0,255,0.2), rgba(0,100,255,0.2)); }
+  .icon-maintain { background: linear-gradient(135deg, rgba(255,50,50,0.2), rgba(255,184,0,0.2)); }
+
+  .service-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .service-desc {
+    color: rgba(240,244,255,0.5);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .service-arrow {
+    position: absolute;
+    right: 24px; bottom: 24px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sun);
+    font-size: 1rem;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .process {
+    padding: 60px 24px;
+  }
+
+  .steps-container {
+    margin-top: 36px;
+    position: relative;
+  }
+
+  .steps-container::before {
+    content: '';
+    position: absolute;
+    left: 22px; top: 22px; bottom: 22px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--sun), var(--teal), transparent);
+  }
+
+  .step {
+    display: flex; gap: 20px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .step-num {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--deep);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(255,184,0,0.4);
+  }
+
+  .step-content { flex: 1; padding-top: 8px; }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    color: rgba(240,244,255,0.5);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ─── ENERGY METER ─── */
+  .energy-section {
+    padding: 60px 24px;
+    background: linear-gradient(135deg, rgba(255,184,0,0.03), rgba(0,212,170,0.03));
+  }
+
+  .energy-card {
+    background: linear-gradient(135deg, rgba(255,184,0,0.1), rgba(255,107,0,0.05));
+    border: 1px solid rgba(255,184,0,0.2);
+    border-radius: 24px;
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .energy-card::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle at center, rgba(255,184,0,0.05) 0%, transparent 60%);
+    animation: energy-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes energy-pulse {
+    0%,100% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .energy-icon { font-size: 3rem; margin-bottom: 16px; position: relative; z-index: 1; }
+
+  .energy-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative; z-index: 1;
+    display: block;
+    line-height: 1;
+  }
+
+  .energy-label {
+    color: rgba(240,244,255,0.6);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+
+  .savings-bar {
+    margin-top: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .bar-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(240,244,255,0.6);
+    margin-bottom: 8px;
+  }
+
+  .bar-track {
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--sun), var(--amber));
+    animation: fill-bar 2s 0.5s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes fill-bar { to { transform: scaleX(1); } }
+
+  .bar-fill-teal {
+    background: linear-gradient(90deg, var(--teal), #00A0FF);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { padding: 60px 24px; }
+
+  .review-card {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .review-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    opacity: 0.3;
+  }
+
+  .review-stars {
+    color: var(--sun);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .review-text {
+    color: rgba(240,244,255,0.75);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+    color: var(--deep);
+  }
+
+  .avatar-a { background: linear-gradient(135deg, var(--sun), var(--amber)); }
+  .avatar-b { background: linear-gradient(135deg, var(--teal), #00A0FF); }
+  .avatar-c { background: linear-gradient(135deg, #A855F7, #6366F1); }
+
+  .reviewer-name {
+    font-weight: 600; font-size: 0.9rem;
+  }
+
+  .reviewer-loc {
+    color: rgba(240,244,255,0.4);
+    font-size: 0.75rem;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    padding: 60px 24px 40px;
+    background: linear-gradient(180deg, transparent, rgba(255,184,0,0.03));
+  }
+
+  .contact-card {
+    background: linear-gradient(135deg, rgba(255,184,0,0.08), rgba(255,107,0,0.04));
+    border: 1px solid rgba(255,184,0,0.2);
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin-top: 32px;
+  }
+
+  .input-group {
+    margin-bottom: 16px;
+  }
+
+  .input-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(240,244,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--light);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+
+  .input-field::placeholder { color: rgba(240,244,255,0.25); }
+
+  .input-field:focus {
+    border-color: var(--sun);
+    background: rgba(255,184,0,0.05);
+  }
+
+  select.input-field { cursor: pointer; }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    color: var(--deep);
+    border: none;
+    padding: 18px;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    letter-spacing: 0.5px;
+    -webkit-appearance: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .submit-btn:active::after { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 24px 60px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    color: rgba(240,244,255,0.4);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .footer-link {
+    color: rgba(240,244,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .footer-link::before {
+    content: '→';
+    color: var(--sun);
+    font-size: 0.8rem;
+  }
+
+  .footer-social {
+    display: flex; gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .social-btn {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: rgba(240,244,255,0.3);
+    font-size: 0.75rem;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  /* ─── FLOATING CTA ─── */
+  .floating-cta {
+    position: fixed;
+    bottom: 24px; left: 24px; right: 24px;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--sun), var(--amber));
+    color: var(--deep);
+    border: none;
+    padding: 18px;
+    border-radius: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 32px rgba(255,184,0,0.4);
+    animation: float-up 0.8s 2s ease forwards;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .floating-cta:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 16px rgba(255,184,0,0.3);
+  }
+
+  @keyframes float-up {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── BADGE STRIP ─── */
+  .badge-strip {
+    display: flex; gap: 10px;
+    overflow-x: auto;
+    padding: 0 24px 24px;
+    scrollbar-width: none;
+  }
+
+  .badge-strip::-webkit-scrollbar { display: none; }
+
+  .badge {
+    flex-shrink: 0;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(240,244,255,0.7);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-gold { background: var(--sun); }
+  .dot-teal { background: var(--teal); }
+  .dot-green { background: #4ADE80; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── SOLAR PANEL ILLUSTRATION ─── */
+  .panel-visual {
+    margin: 30px 0;
+    display: flex; justify-content: center;
+  }
+
+  .panel-grid {
+    width: 200px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    transform: perspective(400px) rotateX(25deg) rotateY(-10deg);
+    animation: panel-float 4s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(255,184,0,0.3));
+  }
+
+  @keyframes panel-float {
+    0%,100% { transform: perspective(400px) rotateX(25deg) rotateY(-10deg) translateY(0); }
+    50% { transform: perspective(400px) rotateX(25deg) rotateY(-10deg) translateY(-8px); }
+  }
+
+  .panel-cell {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #1a2a4a, #0d1e3a);
+    border-radius: 2px;
+    border: 1px solid rgba(0,212,170,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel-cell::after {
+    content: '';
+    position: absolute; inset: 20%;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,184,0,0.15) 100%);
+  }
+
+  .panel-cell:nth-child(odd) {
+    background: linear-gradient(135deg, #162038, #0a1828);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="grid-overlay"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Solar<span>Volt</span></div>
+  <button class="nav-cta" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="rays"></div>
+  <div class="sun-orb"></div>
+
+  <div class="hero-tag">⚡ Kerala's #1 Solar Installer</div>
+
+  <h1>
+    POWER YOUR<br>
+    <em>FUTURE</em><br>
+    WITH SOLAR
+  </h1>
+
+  <p class="hero-sub">
+    Premium solar panel installation for homes & industries. Save up to 90% on electricity bills — guaranteed.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary" onclick="event.preventDefault();document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">
+      ⚡ Free Site Visit
+    </a>
+    <a href="#services" class="btn-secondary" onclick="event.preventDefault();document.querySelector('.services').scrollIntoView({behavior:'smooth'})">
+      Learn More →
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-card">
+    <span class="stat-num">2500+</span>
+    <span class="stat-label">Installations</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">90%</span>
+    <span class="stat-label">Bill Savings</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">25YR</span>
+    <span class="stat-label">Warranty</span>
+  </div>
+</div>
+
+<!-- BADGE STRIP -->
+<div class="badge-strip">
+  <div class="badge"><div class="badge-dot dot-gold"></div>MNRE Certified</div>
+  <div class="badge"><div class="badge-dot dot-teal"></div>Net Metering</div>
+  <div class="badge"><div class="badge-dot dot-green"></div>DISCOM Approved</div>
+  <div class="badge"><div class="badge-dot dot-gold"></div>Govt. Subsidy Help</div>
+  <div class="badge"><div class="badge-dot dot-teal"></div>24/7 Support</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our <span>Services</span></h2>
+  <p class="section-desc">Complete solar solutions from consultation to commissioning — and beyond.</p>
+
+  <div class="service-card reveal">
+    <div class="service-icon icon-solar">☀️</div>
+    <div class="service-title">Rooftop Solar Installation</div>
+    <p class="service-desc">Residential & commercial on-grid systems. Full installation with inverter, panels, wiring & net meter connection.</p>
+    <div class="service-arrow">→</div>
+  </div>
+
+  <div class="service-card reveal">
+    <div class="service-icon icon-battery">🔋</div>
+    <div class="service-title">Battery Storage Systems</div>
+    <p class="service-desc">Off-grid & hybrid systems with lithium battery backup. Power through outages without interruption.</p>
+    <div class="service-arrow">→</div>
+  </div>
+
+  <div class="service-card reveal">
+    <div class="service-icon icon-monitor">📊</div>
+    <div class="service-title">Smart Energy Monitoring</div>
+    <p class="service-desc">Real-time tracking via mobile app. Monitor generation, consumption & savings from your phone.</p>
+    <div class="service-arrow">→</div>
+  </div>
+
+  <div class="service-card reveal">
+    <div class="service-icon icon-maintain">🔧</div>
+    <div class="service-title">AMC & Maintenance</div>
+    <p class="service-desc">Annual Maintenance Contracts with periodic cleaning, inspection & performance optimization.</p>
+    <div class="service-arrow">→</div>
+  </div>
+</section>
+
+<!-- SOLAR PANEL VISUAL + ENERGY -->
+<section class="energy-section" id="energy">
+  <div style="padding: 0 24px;">
+    <div class="section-label">Why Solar?</div>
+    <h2 class="section-title">Clean & <span>Profitable</span></h2>
+
+    <div class="panel-visual">
+      <div class="panel-grid">
+        <div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div>
+        <div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div>
+        <div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div>
+        <div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div><div class="panel-cell"></div>
+      </div>
+    </div>
+
+    <div class="energy-card reveal">
+      <div class="energy-icon">⚡</div>
+      <span class="energy-value">₹1.2L</span>
+      <p class="energy-label">Average Annual Savings per 5kW System</p>
+
+      <div class="savings-bar">
+        <div class="bar-header">
+          <span>Electricity Bill Reduction</span>
+          <span>85%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:85%"></div>
+        </div>
+      </div>
+
+      <div class="savings-bar" style="margin-top:16px;">
+        <div class="bar-header">
+          <span>Carbon Footprint Cut</span>
+          <span>92%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill bar-fill-teal" style="width:92%"></div>
+        </div>
+      </div>
+
+      <div class="savings-bar" style="margin-top:16px;">
+        <div class="bar-header">
+          <span>ROI in Years</span>
+          <span>3–4 yrs</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:75%; background: linear-gradient(90deg, #A855F7, #6366F1);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="process">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">How It <span>Works</span></h2>
+  <p class="section-desc">From first call to full power — we handle everything.</p>
+
+  <div class="steps-container">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Free Site Assessment</div>
+        <p class="step-desc">Our expert visits your site, analyzes roof area, shadow analysis, and energy consumption to design the perfect system.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Custom Design & Quote</div>
+        <p class="step-desc">We prepare a detailed system design, financial analysis, and transparent quote including subsidy deductions.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">DISCOM Approval</div>
+        <p class="step-desc">We handle all government paperwork, net metering application, and DISCOM synchronization for you.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Installation in 2 Days</div>
+        <p class="step-desc">Professional installation team commissions your system quickly with zero disruption to your daily life.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Start Saving!</div>
+        <p class="step-desc">Watch your meter run backward. Monitor real-time production & earnings through our mobile app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div style="padding: 0;">
+    <div class="section-label">Customer Stories</div>
+    <h2 class="section-title">Real <span>Results</span></h2>
+  </div>
+
+  <div style="margin-top: 28px;">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">My electricity bill dropped from ₹4,200 to just ₹180 per month! The team was professional and completed the job in just one day. Highly recommend SolarVolt.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar avatar-a">R</div>
+        <div>
+          <div class="reviewer-name">Rajesh Menon</div>
+          <div class="reviewer-loc">Kottayam, Kerala • 5kW System</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Excellent service from survey to commissioning. They handled all the KSEB paperwork and got net metering approved within 2 weeks. Our factory saves ₹80k monthly.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar avatar-b">A</div>
+        <div>
+          <div class="reviewer-name">Anita Thomas</div>
+          <div class="reviewer-loc">Thrissur, Kerala • 50kW Industrial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best investment I ever made. The system paid for itself in 3.5 years and now it's pure profit. SolarVolt's monitoring app is incredibly detailed and useful.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar avatar-c">S</div>
+        <div>
+          <div class="reviewer-name">Suresh Kumar</div>
+          <div class="reviewer-loc">Ernakulam, Kerala • 8kW System</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get Started</div>
+  <h2 class="section-title">Free <span>Quote</span></h2>
+  <p class="section-desc">Fill in your details. Our solar expert will call you within 2 hours.</p>
+
+  <div class="contact-card reveal">
+    <div class="input-group">
+      <label class="input-label">Your Name</label>
+      <input type="text" class="input-field" placeholder="Eg. Rajesh Menon">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Phone Number</label>
+      <input type="tel" class="input-field" placeholder="+91 98xxxxxxxx">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Installation Type</label>
+      <select class="input-field">
+        <option value="" disabled selected>Select type</option>
+        <option>Residential (Home)</option>
+        <option>Commercial (Shop/Office)</option>
+        <option>Industrial (Factory/Farm)</option>
+        <option>Agricultural (Pump)</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Monthly Bill (₹)</label>
+      <select class="input-field">
+        <option value="" disabled selected>Select range</option>
+        <option>Below ₹2,000</option>
+        <option>₹2,000 – ₹5,000</option>
+        <option>₹5,000 – ₹15,000</option>
+        <option>₹15,000 – ₹50,000</option>
+        <option>Above ₹50,000</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Your District</label>
+      <input type="text" class="input-field" placeholder="Eg. Kottayam">
+    </div>
+    <button class="submit-btn" onclick="this.innerHTML='✓ Request Sent! We\'ll call shortly.'; this.style.background='linear-gradient(135deg,#4ADE80,#22C55E)';">
+      ⚡ Get My Free Quote
+    </button>
+    <p style="text-align:center; color: rgba(240,244,255,0.35); font-size:0.75rem; margin-top:14px;">
+      🔒 No spam. No pressure. Just savings.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SolarVolt</div>
+  <p class="footer-tagline">Kerala's most trusted solar installation company. Bringing clean energy to homes and businesses since 2015.</p>
+
+  <div class="footer-links">
+    <a href="#" class="footer-link">Residential</a>
+    <a href="#" class="footer-link">Commercial</a>
+    <a href="#" class="footer-link">Industrial</a>
+    <a href="#" class="footer-link">Battery Systems</a>
+    <a href="#" class="footer-link">Subsidy Guide</a>
+    <a href="#" class="footer-link">AMC Plans</a>
+  </div>
+
+  <div class="footer-social">
+    <a href="#" class="social-btn">📘</a>
+    <a href="#" class="social-btn">📸</a>
+    <a href="#" class="social-btn">▶️</a>
+    <a href="#" class="social-btn">💼</a>
+  </div>
+
+  <div class="footer-bottom">
+    📞 +91 98951 23456 &nbsp;|&nbsp; 📧 info@solarvolt.in<br>
+    © 2025 SolarVolt Energy Pvt. Ltd. All rights reserved.<br>
+    MNRE Approved · DISCOM Certified · ISO 9001:2015
+  </div>
+</footer>
+
+<!-- FLOATING CTA (hides on scroll to contact) -->
+<button class="floating-cta" id="floatingCta" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">
+  ⚡ Get Free Solar Quote
+</button>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Hide floating CTA near contact section
+  const cta = document.getElementById('floatingCta');
+  const contactSection = document.querySelector('.contact');
+  window.addEventListener('scroll', () => {
+    const rect = contactSection.getBoundingClientRect();
+    cta.style.opacity = rect.top < window.innerHeight * 0.7 ? '0' : '';
+    cta.style.pointerEvents = rect.top < window.innerHeight * 0.7 ? 'none' : '';
+  });
+</script>
+</body>
+</html>
